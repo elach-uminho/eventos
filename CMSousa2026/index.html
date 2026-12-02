@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colóquio de Homenagem a Carlos Mendes de Sousa — "O que eu desejo ainda não tem nome" | Universidade do Minho</title>
+  <meta name="description" content="Colóquio de Homenagem a Carlos Mendes de Sousa, &quot;O que eu desejo ainda não tem nome&quot;. 14 de dezembro de 2026, Auditório da ELACH, Universidade do Minho, e Livraria Centésima Página, Braga.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="Colóquio de Homenagem a Carlos Mendes de Sousa — &quot;O que eu desejo ainda não tem nome&quot;">
+  <meta property="og:description" content="14 de dezembro de 2026 · Auditório da ELACH, Universidade do Minho (9h–17h) · Livraria Centésima Página (18h30), sessão com poetas.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/cehum-evento.css">
+
+  <style>
+    /* ===== CABEÇALHO: cartaz + título ===== */
+    .hero-cms {
+      margin-top: 3.5rem;
+      position: relative;
+      overflow: hidden;
+      background: #8aa37d;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(15, 35, 18, 0.45), 0 2px 14px rgba(15, 35, 18, 0.45);
+      isolation: isolate;
+    }
+    /* cartaz esbatido no fundo */
+    .hero-cms::before {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background: url("../assets/banners/cartaz_CMSousa.jpg") center 75% / cover no-repeat;
+      filter: blur(12px) saturate(1.1);
+      transform: scale(1.08);
+      z-index: -2;
+    }
+    /* véu azul por cima */
+    .hero-cms::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(95, 130, 95, 0.55) 0%, rgba(125, 155, 110, 0.32) 50%, rgba(160, 180, 125, 0.12) 100%);
+      z-index: -1;
+    }
+    .hero-cms-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-cms-quote {
+      font-family: "Oswald", sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.8rem, 3.8vw, 3rem);
+      line-height: 1.12;
+      margin: 0 0 1.4rem;
+      text-wrap: balance;
+    }
+    .hero-cms-kicker {
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      color: rgba(255, 255, 255, 0.85);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.85rem !important;
+      margin: 0 0 0.3rem;
+    }
+    .hero-cms-title {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+      line-height: 1.1;
+      color: #ffffff;
+      margin: 0 0 1rem;
+    }
+    .hero-cms-meta { font-size: 0.95rem; margin: 0 0 0.2rem; }
+    .hero-cms-meta { color: rgba(255, 255, 255, 0.92); }
+    .hero-cms-meta strong { color: #ffffff; font-size: 1.05rem; }
+    .hero-cms-btn {
+      display: inline-block !important; width: auto !important;
+      margin: 1.4rem 0 0 !important; padding: 0.6rem 1.4rem !important;
+      border: 2px solid #ffffff !important; border-radius: 999px !important;
+      background: transparent !important; color: #ffffff !important;
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;
+      text-shadow: none; text-decoration: none !important;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .hero-cms-btn:hover { background: #ffffff !important; color: #2f5a2a !important; }
+    .hero-cms-cartaz {
+      display: block;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .hero-cms-cartaz:hover { transform: translateY(-3px); }
+    .hero-cms-cartaz img { display: block; width: 100%; height: auto; }
+    .hero-cms-legenda { font-size: 0.8rem; text-align: center; margin: 0.5rem 0 0; opacity: 0.85; }
+    @media (max-width: 767px) {
+      .hero-cms-inner { grid-template-columns: 1fr; gap: 1.75rem; }
+      .hero-cms-poster { max-width: 340px; margin: 0 auto; width: 100%; }
+    }
+
+    .section-inner { padding: 0 1rem; }
+
+    .subtitulo-evento {
+      font-size: 1.05rem;
+      color: var(--color-accent);
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .info-evento p { margin-bottom: 0.35rem; }
+
+    .section-inner p { text-align: justify; hyphens: auto; }
+    .section-inner .info-evento p,
+    .section-inner .datas-grid p { text-align: left; }
+
+    /* ===== VISUALIZADOR DO CARTAZ ===== */
+    .cartaz-modal {
+      position: fixed; inset: 0; z-index: 2100;
+      display: none; align-items: center; justify-content: center;
+      background: rgba(14, 30, 16, 0.90);
+      padding: 1rem; cursor: zoom-out;
+    }
+    .cartaz-modal.aberto { display: flex; }
+    .cartaz-modal img {
+      max-width: 100%; max-height: 92vh; width: auto; height: auto;
+      border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .cartaz-modal button {
+      position: absolute; top: 0.75rem; right: 1rem;
+      background: none; border: 0; color: #fff;
+      font-size: 2.2rem; line-height: 1; width: 44px; height: 44px; cursor: pointer;
+    }
+    .hero-cms-cartaz { cursor: zoom-in; }
+
+    /* ===== FOTOGRAFIA DO HOMENAGEADO ===== */
+    .homenageado {
+      float: right;
+      width: 280px;
+      margin: 0.4rem 0 1rem 1.75rem;
+    }
+    .homenageado img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+    }
+    .homenageado figcaption {
+      font-size: 0.85rem;
+      color: #64748b;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    #apresentacao .section-inner::after { content: ""; display: block; clear: both; }
+    @media (max-width: 640px) {
+      .homenageado { float: none; width: 100%; max-width: 320px; margin: 1rem auto 1.25rem; }
+    }
+
+    /* ===== DESTAQUES DO DIA ===== */
+    .datas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .data-card {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 1rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+
+    .data-card .data {
+      display: block;
+      font-family: "Oswald", sans-serif;
+      font-size: 1.35rem;
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .data-card .desc { font-size: 0.9rem; color: #475569; }
+
+    /* ===== TRÊS MOMENTOS ===== */
+    .eixos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .eixo-card {
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+    .eixo-card h3 { margin-top: 0; line-height: 1.35; }
+    .eixo-card p { margin: 0; font-size: 0.93rem; color: #334155; text-align: left; }
+
+    /* ===== PROGRAMA ===== */
+    .sessao {
+      background: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      margin-top: 1.25rem;
+      overflow: hidden;
+    }
+
+    .sessao-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.25rem 1rem;
+      padding: 0.85rem 1.25rem;
+      border-left: 4px solid var(--color-primary);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .sessao-head h3 { margin: 0; }
+    .sessao-head .hora {
+      font-family: "Oswald", sans-serif;
+      color: var(--color-primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sessao-meta {
+      padding: 0.6rem 1.25rem 0;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+    .sessao-meta p { margin: 0 0 0.2rem; text-align: left; }
+
+    .prog-lista { list-style: none; margin: 0; padding: 0.5rem 1.25rem 0.9rem; }
+    .prog-lista li {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .prog-lista li:last-child { border-bottom: none; }
+    .prog-lista .t {
+      font-family: "Oswald", sans-serif;
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+    .prog-lista .nome { font-weight: 600; }
+    .prog-lista .inst { color: #64748b; font-size: 0.9rem; }
+    .prog-lista .titulo { display: block; font-style: italic; color: #334155; }
+
+    .pausa {
+      text-align: center;
+      color: var(--color-accent);
+      font-size: 0.9rem;
+      margin: 0.9rem 0 0;
+      letter-spacing: 0.04em;
+    }
+    .pausa i { color: var(--color-accent-soft); }
+
+    @media (max-width: 576px) {
+      .prog-lista li { grid-template-columns: 1fr; gap: 0.1rem; }
+    }
+
+    /* ===== COMISSÕES / LOCAIS ===== */
+    .comissao-lista { list-style: none; padding-left: 0; }
+    .comissao-lista li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .comissao-lista li span { color: #475569; font-size: 0.92rem; }
+
+    .financiamento { font-size: 0.8rem; color: #64748b; text-align: center; margin-top: 2rem; }
+
+    /* ====== BOTÃO DE IDIOMA (igual aos outros eventos) ====== */
+    .nav-btn-lang {
+      border: 1px solid #000000 !important;
+      color: #000000 !important;
+      border-radius: 4px;
+      padding: 0.25rem 0.6rem !important;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .nav-btn-lang:hover {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "\"O que eu desejo ainda não tem nome\" — Colóquio de Homenagem a Carlos Mendes de Sousa",
+    "startDate": "2026-12-14T09:00",
+    "endDate": "2026-12-14T20:00",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": [
+      {
+        "@type": "Place",
+        "name": "Auditório da ELACH, Universidade do Minho",
+        "address": { "@type": "PostalAddress", "addressLocality": "Braga", "addressCountry": "PT" }
+      },
+      {
+        "@type": "Place",
+        "name": "Livraria Centésima Página",
+        "address": { "@type": "PostalAddress", "addressLocality": "Braga", "addressCountry": "PT" }
+      }
+    ],
+    "organizer": [
+      { "@type": "Organization", "name": "Grupo PLP — CEHUM, Centro de Estudos Humanísticos da Universidade do Minho" }
+    ],
+    "inLanguage": "pt",
+    "description": "Colóquio que reúne leitores académicos, poetas e antigos alunos para fazer o retrato de um leitor: Carlos Mendes de Sousa."
+  }
+  </script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-main fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Carlos Mendes de Sousa 2026</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir navegação">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto text-center">
+        <li class="nav-item"><a class="nav-link" href="#apresentacao">Apresentação</a></li>
+        <li class="nav-item"><a class="nav-link" href="#momentos">Três momentos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#programa">Programa</a></li>
+        <li class="nav-item"><a class="nav-link" href="#organizacao">Organização</a></li>
+        <li class="nav-item"><a class="nav-link" href="#locais">Locais</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-cms" role="banner">
+  <div class="hero-cms-inner">
+    <div class="hero-cms-texto">
+      <p class="hero-cms-quote">"O que eu desejo ainda não tem nome"</p>
+      <p class="hero-cms-kicker">Colóquio de Homenagem a</p>
+      <h1 class="hero-cms-title">Carlos Mendes de Sousa</h1>
+      <p class="hero-cms-meta"><strong>14 de dezembro de 2026</strong></p>
+      <p class="hero-cms-meta">9h00 às 17h00 – Auditório da ELACH</p>
+      <p class="hero-cms-meta">18h30 – Livraria Centésima Página (sessão com os poetas Luís Quintais e Rosa Oliveira)</p>
+      <a class="btn-cehum-pdf hero-cms-btn" href="#apresentacao" style="text-decoration:none;">Saber mais</a>
+    </div>
+    <div class="hero-cms-poster">
+      <a class="hero-cms-cartaz" href="../assets/banners/cartaz_CMSousa.jpg" target="_blank" rel="noopener">
+        <img src="../assets/banners/cartaz_CMSousa.jpg" alt="Cartaz do Colóquio de Homenagem a Carlos Mendes de Sousa, 14 de dezembro de 2026" width="1131" height="1600">
+      </a>
+      <p class="hero-cms-legenda">Clique no cartaz para o ampliar</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="apresentacao">
+    <div class="section-inner">
+      <h2>Apresentação</h2>
+      <p class="subtitulo-evento">"O que eu desejo ainda não tem nome"<br>
+        Colóquio de Homenagem a Carlos Mendes de Sousa</p>
+
+      <div class="info-evento">
+        <p><strong>Data:</strong> 14 de dezembro de 2026</p>
+        <p><strong>Local:</strong> Auditório da ELACH, Universidade do Minho (9h00–17h00) · Livraria Centésima Página (18h30)</p>
+        <p><strong>Organização:</strong> Grupo PLP – CEHUM, Universidade do Minho</p>
+      </div>
+
+      <div class="datas-grid">
+        <div class="data-card">
+          <span class="data">9h00 – 17h00</span>
+          <span class="desc">Colóquio · Auditório da ELACH</span>
+        </div>
+        <div class="data-card">
+          <span class="data">18h30</span>
+          <span class="desc">Sessão com poetas · Livraria Centésima Página</span>
+        </div>
+      </div>
+
+      <figure class="homenageado">
+        <img src="images/fotos/carlos-mendes-de-sousa.jpg" alt="Carlos Mendes de Sousa" width="554" height="554" loading="lazy">
+        <figcaption>Carlos Mendes de Sousa</figcaption>
+      </figure>
+
+      <h3>Um leitor em português</h3>
+      <p>Carlos Mendes de Sousa é autor de um corpus de leitura e de escrita sobre literatura brasileira e portuguesa que tem configurado um exigente projeto de leitura. Parte significativa da sua obra ensaística sobre poesia portuguesa contemporânea foi recentemente pelo próprio reunida em <em>No Caminho da Poesia – Entre Sophia e Nava</em> (Documenta, 2024). Recentemente aposentado, foi Professor Associado da Universidade do Minho, onde ensinou e investigou nas áreas da literatura brasileira e da poesia portuguesa moderna e contemporânea. Coordenou a linha de ação «Ciências da Literatura» do Centro de Estudos Humanísticos da Universidade do Minho e foi codiretor da revista de poesia <em>Relâmpago</em> e coordenador da <em>Diacrítica</em> (série Literatura).</p>
+
+      <p>É autor de um livro sobre Eugénio de Andrade (1992) e organizou, com Eunice Ribeiro, uma <em>Antologia da Poesia Experimental Portuguesa</em> (2005). Publicou ensaios fundamentais sobre Cesário Verde, Jorge de Sousa Braga, Luís Miguel Nava e Eduardo Lourenço. Destacam-se igualmente os seus trabalhos sobre Machado de Assis, João Cabral de Melo Neto, Miguel Torga, Sophia de Mello Breyner Andresen, Fiama Hasse Pais Brandão e Eduardo Lourenço. Na literatura brasileira, o seu maior contributo é <em>Clarice Lispector. Figuras da Escrita</em> (2000), com o qual conquistou o Grande Prémio de Ensaio da Associação Portuguesa de Escritores.</p>
+    </div>
+  </section>
+
+  <section id="momentos">
+    <div class="section-inner">
+      <h2>Três momentos</h2>
+      <p>Este colóquio propõe-se juntar vozes que, a partir de perspetivas distintas – a crítica académica, a poesia, a relação pedagógica e de orientação –, possam fazer o retrato de um leitor. É nesse espírito que o colóquio se organiza em três momentos:</p>
+
+      <div class="eixos-grid">
+        <div class="eixo-card">
+          <h3>1. Leitores e coleitores</h3>
+          <p>Leitores e coleitores académicos que dialogam com a obra de Carlos Mendes de Sousa e/ou com os autores por ele tratados.</p>
+        </div>
+        <div class="eixo-card">
+          <h3>2. Os poetas</h3>
+          <p>Os poetas que por ele foram lidos ou que com ele dialogaram.</p>
+        </div>
+        <div class="eixo-card">
+          <h3>3. Alunos e orientandos</h3>
+          <p>Antigos alunos que guardam, do encontro com o professor, a memória do seu modo particular de leitura.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programa">
+    <div class="section-inner">
+      <h2>Programa</h2>
+      <p>O programa do colóquio será divulgado brevemente.</p>
+    </div>
+  </section>
+
+  <section id="organizacao">
+    <div class="section-inner">
+      <h2>Organização</h2>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h3>Comissão Organizadora</h3>
+          <ul class="comissao-lista">
+            <li>Ana Maria Ribeiro <br><span>PLP / CEHUM, Universidade do Minho</span></li>
+            <li>Duarte Drumond Braga <br><span>PLP / CEHUM, Universidade do Minho</span></li>
+            <li>Isabel Mateus <br><span>PLP / CEHUM, Universidade do Minho</span></li>
+            <li>Micaela Ramon <br><span>PLP / CEHUM, Universidade do Minho</span></li>
+            <li>Sérgio Guimarães Sousa <br><span>PLP / CEHUM</span></li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <h3>Promoção</h3>
+          <ul class="comissao-lista">
+            <li>Grupo PLP <br><span>Centro de Estudos Humanísticos da Universidade do Minho (CEHUM)</span></li>
+            <li>ELACH <br><span>Escola de Letras, Artes e Ciências Humanas, Universidade do Minho</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="locais">
+    <div class="section-inner">
+      <h2>Locais</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h3><i class="bi bi-geo-alt"></i> Auditório da ELACH</h3>
+          <p>Escola de Letras, Artes e Ciências Humanas, Universidade do Minho — Campus de Gualtar, Braga.<br>
+            Colóquio (9h00–17h00).</p>
+        </div>
+        <div class="col-md-6">
+          <h3><i class="bi bi-book"></i> Livraria Centésima Página</h3>
+          <p>Braga.<br>
+            Sessão com os poetas Luís Quintais e Rosa Oliveira (18h30).</p>
+        </div>
+      </div>
+
+      <p class="financiamento">Este trabalho é financiado por fundos nacionais através da FCT – Fundação para a Ciência e a Tecnologia, I.P., no âmbito do projeto UID/00509/2025.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="logos-grid">
+      <div class="logo-slot">
+        <img src="../assets/logos/elach.png" alt="ELACH">
+      </div>
+      <div class="logo-slot">
+        <img src="../assets/logos/fct.png" alt="FCT">
+      </div>
+      <div class="logo-slot">
+        <img src="../assets/logos/cehum.png" alt="CEHUM">
+      </div>
+    </div>
+
+    <div class="row text-center justify-content-center">
+      <div class="col-md-5 mb-3">
+        <h6 class="text-uppercase fw-bold">Carlos Mendes de Sousa 2026</h6>
+        <p class="mb-1">"O que eu desejo ainda não tem nome" — Colóquio de Homenagem</p>
+        <p class="mb-0">Auditório da ELACH · Livraria Centésima Página</p>
+        <p class="mb-0">14 de dezembro de 2026</p>
+      </div>
+
+      <div class="col-md-4 footer-links">
+        <h6 class="text-uppercase fw-bold">Navegação</h6>
+        <a href="#apresentacao">Apresentação</a>
+        <a href="#momentos">Três momentos</a>
+        <a href="#programa">Programa</a>
+        <a href="#organizacao">Organização</a>
+        <a href="#locais">Locais</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<div class="cartaz-modal" id="cartazModal" role="dialog" aria-modal="true" aria-label="Cartaz do colóquio">
+  <button type="button" aria-label="Fechar">&times;</button>
+  <img alt="Cartaz do Colóquio de Homenagem a Carlos Mendes de Sousa">
+</div>
+<script>
+{
+  const link = document.querySelector('.hero-cms-cartaz');
+  const modal = document.getElementById('cartazModal');
+  const big = modal.querySelector('img');
+  const fechar = () => { modal.classList.remove('aberto'); document.body.style.overflow = ''; };
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    big.src = link.querySelector('img').src;
+    modal.classList.add('aberto');
+    document.body.style.overflow = 'hidden';
+  });
+  modal.addEventListener('click', fechar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
