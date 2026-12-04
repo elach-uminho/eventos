@@ -94,6 +94,10 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
     .hero-cms-btn:hover { background: #ffffff !important; color: #2f5a2a !important; }
+    .hero-cms-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
+    .hero-cms-btns .hero-cms-btn { margin: 0 !important; }
+    .hero-cms-btn-solid { background: #ffffff !important; color: #2f5a2a !important; }
+    .hero-cms-btn-solid:hover { background: transparent !important; color: #ffffff !important; }
     .hero-cms-cartaz {
       display: block;
       border-radius: 6px;
@@ -348,6 +352,7 @@
         <li class="nav-item"><a class="nav-link" href="#apresentacao">Apresentação</a></li>
         <li class="nav-item"><a class="nav-link" href="#momentos">Três momentos</a></li>
         <li class="nav-item"><a class="nav-link" href="#programa">Programa</a></li>
+        <li class="nav-item"><a class="nav-link" href="#inscricao">Inscrição</a></li>
         <li class="nav-item"><a class="nav-link" href="#organizacao">Organização</a></li>
         <li class="nav-item"><a class="nav-link" href="#locais">Locais</a></li>
       </ul>
@@ -364,7 +369,10 @@
       <p class="hero-cms-meta"><strong>14 de dezembro de 2026</strong></p>
       <p class="hero-cms-meta">9h00 às 17h00 – Auditório da ELACH</p>
       <p class="hero-cms-meta">18h30 – Livraria Centésima Página (sessão com os poetas Luís Quintais e Rosa Oliveira)</p>
-      <a class="btn-cehum-pdf hero-cms-btn" href="#programa" style="text-decoration:none;">Consultar o programa</a>
+      <div class="hero-cms-btns">
+        <a class="btn-cehum-pdf hero-cms-btn hero-cms-btn-solid" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=gExd0B7a10yDpg0glLIEGKnoEjiXKM5Mo10o14vOohxUQTVUQ1VMVUxNWkZZS1ZTNjU1N1NENkNIWi4u" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Inscrição</a>
+        <a class="btn-cehum-pdf hero-cms-btn" href="#programa" style="text-decoration:none;">Consultar o programa</a>
+      </div>
     </div>
     <div class="hero-cms-poster">
       <a class="hero-cms-cartaz" href="../assets/banners/cartaz_CMSousa_v3.jpg" target="_blank" rel="noopener">
@@ -439,7 +447,7 @@
 
   <section id="programa">
     <div class="section-inner">
-      <h2>Programa provisório</h2>
+      <h2>Programa</h2>
       <p class="subtitulo-evento mb-0">14 de dezembro de 2026</p>
 
       <!-- ABERTURA -->
@@ -452,7 +460,7 @@
           <p><i class="bi bi-geo-alt"></i> Auditório da ELACH</p>
         </div>
         <ul class="prog-lista">
-          <li><span class="t">9h00</span><span>Presidente da Escola, Diretor do CEHUM, Diretora do DEPL e Coordenador do PLP</span></li>
+          <li><span class="t">9h00</span><span>Coordenador do PLP, Diretora do DEPL, Diretor do CEHUM e Presidente da Escola</span></li>
         </ul>
       </div>
 
@@ -547,6 +555,16 @@
     </div>
   </section>
 
+  <section id="inscricao">
+    <div class="section-inner">
+      <h2>Inscrição</h2>
+      <p>Para participar, faça a sua inscrição. No formulário, indique se pretende assistir ao colóquio no Auditório da ELACH, à sessão com poetas na Livraria Centésima Página, ou a ambos.</p>
+      <a class="btn-cehum-pdf" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=gExd0B7a10yDpg0glLIEGKnoEjiXKM5Mo10o14vOohxUQTVUQ1VMVUxNWkZZS1ZTNjU1N1NENkNIWi4u" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+        <i class="bi bi-pencil-square"></i> Fazer inscrição
+      </a>
+    </div>
+  </section>
+
   <section id="organizacao">
     <div class="section-inner">
       <h2>Organização</h2>
@@ -624,6 +642,7 @@
         <a href="#momentos">Três momentos</a>
         <a href="#programa">Programa</a>
         <a href="#organizacao">Organização</a>
+        <a href="#inscricao">Inscrição</a>
         <a href="#locais">Locais</a>
       </div>
     </div>
