@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>II Colóquio Internacional sobre Estudos Hispânicos em Portugal: Contar a América Hispânica | 28–29 out. 2027</title>
+  <meta name="description" content="II Colóquio Internacional sobre Estudos Hispânicos em Portugal: Contar a América Hispânica. Faculdade de Letras da Universidade de Lisboa, 28 e 29 de outubro de 2027.">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="II Colóquio Internacional sobre Estudos Hispânicos em Portugal: Contar a América Hispânica">
+  <meta property="og:description" content="II Colóquio Internacional sobre Estudos Hispânicos em Portugal: Contar a América Hispânica. Faculdade de Letras da Universidade de Lisboa, 28 e 29 de outubro de 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:image" content="https://eventos.cehum.elach.uminho.pt/EstudosHispanicos2027/images/cartaz_PT.jpg">
+
+  <link rel="alternate" hreflang="pt" href="index.html">
+  <link rel="alternate" hreflang="es" href="index_es.html">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/cehum-evento.css">
+
+  <style>
+    /* Cores do cartaz (sobrepõem as do cehum-evento.css só nesta página) */
+    :root {
+      --color-primary: #1677bd;
+      --color-primary-light: #2b93dc;
+      --color-accent: #c85f28;
+      --color-accent-soft: #e08a57;
+      --color-bg: #f6f2ee;
+      --ink: #1f2a37;
+      --muted: #5b6573;
+    }
+    body { color: var(--ink); }
+    .navbar-brand { font-family: "Oswald", sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+    .navbar-main .navbar-nav .nav-link:hover { color: var(--color-accent) !important; }
+    main { padding-top: 0; }
+
+    /* ===== HERO: título + cartaz ===== */
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      margin-top: 3.5rem; padding: 3.5rem 1rem 6.5rem;
+      background: #1677bd;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: -40px;
+      background-image: var(--cartaz); background-size: cover; background-position: center 30%;
+      filter: blur(22px) saturate(1.15) brightness(0.62);
+      transform: scale(1.08);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(10,45,80,0.85) 0%, rgba(10,45,80,0.55) 50%, rgba(10,45,80,0.15) 100%);
+    }
+    .hero-grid {
+      position: relative; z-index: 1; max-width: 1140px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 3rem; align-items: center;
+    }
+    .hero-kicker {
+      display: inline-block; font-family: "Oswald", sans-serif; text-transform: uppercase;
+      letter-spacing: 0.14em; font-size: 0.95rem; color: #ffd2b3;
+      border-left: 4px solid var(--color-accent-soft); padding-left: 0.75rem; margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase;
+      font-size: clamp(2.6rem, 6.2vw, 4.6rem); line-height: 1.02; margin: 0 0 1.1rem;
+      text-shadow: 0 4px 0 rgba(0,0,0,0.25);
+    }
+    .hero-lead { font-size: 1.12rem; max-width: 38rem; opacity: 0.95; margin-bottom: 1.4rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.8rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px; padding: 0.4rem 0.95rem; font-size: 0.92rem; backdrop-filter: blur(4px);
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn-hero {
+      display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.75rem 1.4rem; border-radius: 999px; transition: all 0.2s ease;
+    }
+    .btn-hero.primary { background: var(--color-accent); color: #fff; border: 2px solid var(--color-accent); }
+    .btn-hero.primary:hover { background: #a94c1d; border-color: #a94c1d; color: #fff; }
+    .btn-hero.ghost { color: #fff; border: 2px solid rgba(255,255,255,0.75); }
+    .btn-hero.ghost:hover { background: #fff; color: var(--color-primary); }
+    .hero-cartaz { text-align: center; }
+    .hero-cartaz a { display: inline-block; }
+    .hero-cartaz img {
+      width: 100%; max-width: 360px; height: auto; border-radius: 6px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45); transform: rotate(2deg); transition: transform 0.3s ease;
+    }
+    .hero-cartaz img:hover { transform: rotate(0deg) scale(1.02); }
+
+    /* ===== DATAS-CHAVE (sobrepostas ao hero) ===== */
+    .key-dates {
+      position: relative; z-index: 2; max-width: 1000px; margin: -4rem auto 0; padding: 0 1rem;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    }
+    .key {
+      background: #fff; border-radius: 14px; padding: 1.2rem 1.3rem;
+      box-shadow: 0 14px 34px rgba(15,40,70,0.14); border-top: 5px solid var(--color-primary);
+      display: flex; gap: 0.9rem; align-items: center;
+    }
+    .key:last-child { border-top-color: var(--color-accent); }
+    .key i { font-size: 1.7rem; color: var(--color-primary); }
+    .key:last-child i { color: var(--color-accent); }
+    .key .d { display: block; font-family: "Oswald", sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.1; }
+    .key .t { font-size: 0.88rem; color: var(--muted); }
+
+    /* ===== SECÇÕES ===== */
+    section { padding: 3.25rem 0 1.25rem; }
+    section h2 {
+      font-family: "Oswald", sans-serif; font-size: 1.7rem; letter-spacing: 0.06em; color: var(--ink);
+      position: relative; padding-bottom: 0.6rem; margin-bottom: 1.4rem;
+    }
+    section h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; border-radius: 2px; background: var(--color-accent); }
+    .section-inner { padding: 0 1rem; }
+    .section-inner p { text-align: justify; hyphens: auto; line-height: 1.7; }
+    .lead-p { font-size: 1.12rem; color: #2a3646; }
+    .dropcap::first-letter { font-family: "Oswald", sans-serif; float: left; font-size: 3.4rem; line-height: 0.9; padding: 0.3rem 0.5rem 0 0; color: var(--color-accent); }
+
+    /* ===== LINHAS TEMÁTICAS ===== */
+    .linhas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 0.9rem; }
+    .linha-card {
+      display: flex; gap: 0.9rem; align-items: flex-start; background: #fff;
+      border: 1px solid rgba(148,163,184,0.25); border-radius: 12px; padding: 0.95rem 1.1rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .linha-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,40,70,0.09); }
+    .linha-card .num { font-family: "Oswald", sans-serif; font-size: 1.45rem; font-weight: 700; color: var(--color-primary); line-height: 1.1; min-width: 2rem; }
+    .linha-card p { margin: 0; font-size: 0.96rem; text-align: left !important; line-height: 1.45; }
+    .linha-card.gm { background: #fff4ec; border-color: #f2c4a5; }
+    .linha-card.gm .num { color: var(--color-accent); }
+    .callout {
+      display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem;
+      background: linear-gradient(90deg, #c85f28, #e08a57); color: #fff; border-radius: 14px; padding: 1.1rem 1.4rem;
+    }
+    .callout .badge-c { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: 0.1em; background: rgba(255,255,255,0.2); border-radius: 8px; padding: 0.5rem 0.8rem; text-align: center; line-height: 1.1; }
+    .callout .badge-c b { display: block; font-size: 1.6rem; }
+    .callout p { margin: 0; text-align: left !important; }
+
+    /* ===== PLENÁRIAS ===== */
+    .oradores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+    .orador-card { background: #fff; border-radius: 16px; padding: 1.6rem 1.25rem; text-align: center; box-shadow: 0 8px 22px rgba(15,40,70,0.07); border-bottom: 4px solid var(--color-primary); }
+    .orador-card.tbc { border-bottom-color: var(--color-accent-soft); }
+    .orador-avatar { width: 96px; height: 96px; margin: 0 auto 0.9rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #1677bd, #2b93dc); color: #fff; font-family: "Oswald", sans-serif; font-size: 2rem; }
+    .orador-card.tbc .orador-avatar { background: linear-gradient(135deg, #c85f28, #e08a57); }
+    .orador-card h3 { font-size: 1.1rem; margin: 0 0 0.3rem; color: var(--ink); }
+    .orador-card p { margin: 0; color: var(--muted); font-size: 0.92rem; text-align: center !important; }
+
+    /* ===== INFORMAÇÕES ===== */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .info-box { background: #fff; border-radius: 14px; padding: 1.2rem 1.3rem; border: 1px solid rgba(148,163,184,0.25); }
+    .info-box i { font-size: 1.5rem; color: var(--color-primary); }
+    .info-box h3 { margin: 0.5rem 0 0.3rem; font-size: 1rem; color: var(--ink); }
+    .info-box p { margin: 0; text-align: left !important; color: var(--muted); }
+    .timeline { list-style: none; padding: 0; margin: 1.6rem 0 0; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px; background: #d6dde6; }
+    .timeline li { position: relative; padding: 0 0 1.1rem 2.2rem; }
+    .timeline li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--color-primary); }
+    .timeline li:last-child::before { border-color: var(--color-accent); background: var(--color-accent); }
+    .timeline .d { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 1.1rem; color: var(--color-primary); margin-right: 0.5rem; }
+    .aviso { background: #eef6fc; border-left: 4px solid var(--color-primary); border-radius: 8px; padding: 0.85rem 1.1rem; margin-top: 1rem; }
+    .aviso p { margin: 0; text-align: left !important; }
+
+    /* ===== TAXAS ===== */
+    .fees { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 22px rgba(15,40,70,0.07); }
+    .fees th, .fees td { padding: 0.85rem 1rem; text-align: center; border-bottom: 1px solid #edf1f5; }
+    .fees th:first-child, .fees td:first-child { text-align: left; }
+    .fees thead th { background: var(--color-primary); color: #fff; font-weight: 600; font-size: 0.9rem; }
+    .fees thead th.eb { background: var(--color-accent); }
+    .fees thead small { display: block; font-weight: 400; opacity: 0.9; font-size: 0.78rem; }
+    .fees td.eb { background: #fff7f1; font-weight: 600; }
+    .fees tbody tr:last-child td { border-bottom: 0; }
+    .fees .free { color: #1c8a4a; font-weight: 600; }
+
+    /* ===== COMISSÕES ===== */
+    .pessoas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.7rem; padding: 0; list-style: none; }
+    .pessoas li { background: #fff; border-radius: 10px; padding: 0.7rem 0.95rem; border-left: 3px solid var(--color-primary); }
+    .pessoas.co li { border-left-color: var(--color-accent); }
+    .pessoas li b { display: block; font-weight: 600; }
+    .pessoas li span { color: var(--muted); font-size: 0.9rem; }
+    .entidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .entidades .info-box p + p { margin-top: 0.5rem; }
+
+    .logos-grid .logo-slot img.logo-parceiro { max-width: 190px; background: #fff; border-radius: 8px; padding: 6px; }
+    .nav-btn-lang { border: 1px solid #000 !important; color: #000 !important; border-radius: 4px; padding: 0.25rem 0.6rem !important; font-weight: 600; transition: all 0.2s ease; }
+    .nav-btn-lang:hover { background-color: #000 !important; color: #fff !important; }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+      .hero-lead { margin-left: auto; margin-right: auto; }
+      .chips, .hero-btns { justify-content: center; }
+      .hero-cartaz img { max-width: 260px; }
+      .key-dates { grid-template-columns: 1fr; }
+    }
+
+    .hero { --cartaz: url("images/cartaz_PT.jpg"); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "II Colóquio Internacional sobre Estudos Hispânicos em Portugal: Contar a América Hispânica",
+    "startDate": "2027-10-28",
+    "endDate": "2027-10-29",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "image": "https://eventos.cehum.elach.uminho.pt/EstudosHispanicos2027/images/cartaz_PT.jpg",
+    "location": {
+      "@type": "Place",
+      "name": "Faculdade de Letras da Universidade de Lisboa",
+      "address": { "@type": "PostalAddress", "addressLocality": "Lisboa", "addressCountry": "PT" }
+    },
+    "organizer": [
+      { "@type": "Organization", "name": "CEComp — Centro de Estudos Comparatistas da Universidade de Lisboa" },
+      { "@type": "Organization", "name": "CEHUM — Centro de Estudos Humanísticos da Universidade do Minho" }
+    ],
+    "inLanguage": ["es", "pt"],
+    "description": "II Colóquio Internacional sobre Estudos Hispânicos em Portugal: Contar a América Hispânica. Faculdade de Letras da Universidade de Lisboa, 28 e 29 de outubro de 2027."
+  }
+  </script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-main fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Estudos Hispânicos 2027</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir navegação">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto text-center">
+        <li class="nav-item"><a class="nav-link" href="#apresentacao">Apresentação</a></li>
+        <li class="nav-item"><a class="nav-link" href="#linhas">Linhas Temáticas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#conferencias">Conferências</a></li>
+        <li class="nav-item"><a class="nav-link" href="#informacoes">Informações</a></li>
+        <li class="nav-item"><a class="nav-link" href="#inscricao">Inscrição</a></li>
+        <li class="nav-item"><a class="nav-link" href="#organizacao">Organização</a></li>
+        <li class="nav-item mt-2 mt-lg-0"><a class="nav-link nav-btn-lang" href="index_es.html" lang="es">ES 🇪🇸</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-kicker">II Colóquio Internacional sobre Estudos Hispânicos em Portugal</span>
+      <h1>Contar a América Hispânica</h1>
+      <p class="hero-lead">Literatura e cultura hispano-americanas em diálogo com os Estudos Comparatistas e os Estudos Ibéricos.</p>
+      <div class="chips">
+        <span class="chip"><i class="bi bi-calendar3"></i> 28 e 29 de outubro de 2027</span>
+        <span class="chip"><i class="bi bi-geo-alt"></i> Faculdade de Letras · Universidade de Lisboa</span>
+        <span class="chip"><i class="bi bi-people"></i> Evento presencial</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn-hero primary" href="documents/CFP_II_Coloquio_Estudos_Hispanicos_PT.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> Call for Papers (PDF)</a>
+        <a class="btn-hero ghost" href="#linhas"><i class="bi bi-arrow-down"></i> Linhas temáticas</a>
+      </div>
+    </div>
+    <div class="hero-cartaz">
+      <a href="images/cartaz_PT.jpg" target="_blank" rel="noopener"><img src="images/cartaz_PT.jpg" alt="Cartaz do II Colóquio Internacional sobre Estudos Hispânicos em Portugal: Contar a América Hispânica" width="1414" height="2000"></a>
+    </div>
+  </div>
+</header>
+
+<div class="key-dates">
+  <div class="key"><i class="bi bi-send"></i><div><span class="d">15 abr. 2027</span><span class="t">Envio de propostas</span></div></div>
+  <div class="key"><i class="bi bi-check2-circle"></i><div><span class="d">1 jun. 2027</span><span class="t">Aceitação das propostas</span></div></div>
+  <div class="key"><i class="bi bi-calendar-event"></i><div><span class="d">28–29 out. 2027</span><span class="t">Colóquio em Lisboa</span></div></div>
+</div>
+
+<main>
+  <section id="apresentacao">
+    <div class="section-inner" style="max-width:900px">
+      <h2>Apresentação</h2>
+      <p class="lead-p dropcap">Este colóquio será dedicado à literatura e à cultura hispano-americanas, com o propósito de fortalecer este âmbito dos estudos hispânicos em Portugal e, por conseguinte, favorecer uma maior diversidade de objectos e perspectivas, contribuindo para o crescimento deste campo disciplinar. Pretende-se, assim, dar continuidade à iniciativa do Primeiro Colóquio Internacional sobre Estudos Hispânicos em Portugal, celebrado em 2025 na Universidade do Porto.</p>
+      <p>O título escolhido, <em>Contar a América Hispânica</em>, assinala a intenção de estudar, de um ponto de vista transdisciplinar e contemporâneo, a pluralidade dos discursos que se têm produzido para explicar, contar, ficcionalizar ou poetizar uma das regiões mais dinâmicas, excessivas, criativas e contraditórias no panorama mundial. A literatura hispano-americana vive neste momento, uma vez superada a longa sombra do “boom”, uma época de especial visibilidade e difusão a nível global, e também em Portugal. Neste contexto, o colóquio visa acolher trabalhos de investigação sobre este panorama complexo, em que se estude o ensaio, a poesia, a ficção narrativa, a criação intermedial, a diversidade linguística e cultural, e também a educação, tanto numa perspectiva histórica como contemporânea. Dado que em 2027 se cumpre o centenário do nascimento de Gabriel García Márquez, haverá também uma linha temática especificamente dedicada a este autor, e à sua recepção em Portugal.</p>
+      <p>Tendo em conta a pluralidade institucional da organização do colóquio e o seu enquadramento na academia portuguesa, este encontro dialoga também com o campo dos Estudos Comparatistas e dos Estudos Ibéricos, favorecendo a investigação sobre as convergências do espaço hispano-americano com o âmbito lusófono.</p>
+    </div>
+  </section>
+
+  <section id="linhas">
+    <div class="section-inner">
+      <h2>Linhas Temáticas</h2>
+      <div class="linhas-grid">
+        <div class="linha-card"><span class="num">01</span><p>Cartografias dos estudos hispano-americanos</p></div>
+        <div class="linha-card"><span class="num">02</span><p>Vozes e estéticas predominantes na literatura hispano-americana actual</p></div>
+        <div class="linha-card"><span class="num">03</span><p>O boom e a literatura do post-boom</p></div>
+        <div class="linha-card"><span class="num">04</span><p>História da / na literatura hispano-americana</p></div>
+        <div class="linha-card"><span class="num">05</span><p>O realismo mágico e as suas configurações contemporâneas</p></div>
+        <div class="linha-card"><span class="num">06</span><p>A literatura hispano-americana e o pensamento de- e pós-colonial</p></div>
+        <div class="linha-card"><span class="num">07</span><p>Relatos da fronteira (territorial, artística, disciplinar, genérica)</p></div>
+        <div class="linha-card"><span class="num">08</span><p>Estudos sobre o continente Americano: ensaios, enfoques teóricos, históricos, linguísticos ou geo-culturais</p></div>
+        <div class="linha-card"><span class="num">09</span><p>A recepção das literaturas da América Hispânica nos países lusófonos</p></div>
+        <div class="linha-card gm"><span class="num">10</span><p>Gabriel García Márquez, a sua obra e a sua recepção em Portugal</p></div>
+        <div class="linha-card"><span class="num">11</span><p>O mercado editorial: entre as dinâmicas globais e as editoras locais</p></div>
+        <div class="linha-card"><span class="num">12</span><p>A literatura e a cultura hispano-americanas no ensino em Portugal</p></div>
+      </div>
+      <div class="callout">
+        <div class="badge-c"><b>100</b>Centenário</div>
+        <p>Em 2027 cumpre-se o centenário do nascimento de Gabriel García Márquez: o colóquio terá uma linha temática dedicada à sua obra e à sua recepção em Portugal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="conferencias">
+    <div class="section-inner">
+      <h2>Conferências Plenárias</h2>
+      <div class="oradores-grid">
+        <div class="orador-card">
+          <div class="orador-avatar">AD</div>
+          <h3>Antonio Sáez Delgado</h3>
+          <p>Universidade de Évora</p>
+        </div>
+        <div class="orador-card">
+          <div class="orador-avatar">TP</div>
+          <h3>Teresa López Pellisa</h3>
+          <p>Universidad de Alcalá</p>
+        </div>
+        <div class="orador-card tbc">
+          <div class="orador-avatar"><i class="bi bi-pen"></i></div>
+          <h3>Escritor/a hispano-americano/a</h3>
+          <p>A confirmar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="informacoes">
+    <div class="section-inner">
+      <h2>Informações Práticas</h2>
+      <div class="info-grid">
+        <div class="info-box"><i class="bi bi-translate"></i><h3>Línguas de trabalho</h3><p>Espanhol e português</p></div>
+        <div class="info-box"><i class="bi bi-chat-square-text"></i><h3>Propostas</h3><p>Propostas de comunicação individual ou de painel (3–4 pessoas).</p></div>
+        <div class="info-box"><i class="bi bi-geo-alt"></i><h3>Local</h3><p>Faculdade de Letras da Universidade de Lisboa · evento exclusivamente presencial</p></div>
+      </div>
+
+      <h3 class="mt-4" style="font-family:Oswald,sans-serif;font-size:1.2rem;color:var(--ink)">Datas importantes</h3>
+      <ul class="timeline">
+        <li><span class="d">15 abr. 2027</span>Data limite para envio de propostas de comunicação ou painel</li>
+        <li><span class="d">1 jun. 2027</span>Comunicação da aceitação das propostas</li>
+        <li><span class="d">30 set. 2027</span>Fim do período <em>early bird</em></li>
+        <li><span class="d">28–29 out. 2027</span>Colóquio · Faculdade de Letras da Universidade de Lisboa</li>
+      </ul>
+
+      <div class="text-center my-4"><a class="btn-hero primary" href="https://forms.office.com/Pages/ResponsePage.aspx?id=gExd0B7a10yDpg0glLIEGKnoEjiXKM5Mo10o14vOohxUMDY1NEhEQTZYOUVYOEs5RVZNMlVCTlE4Qy4u" target="_blank" rel="noopener"><i class="bi bi-send"></i> Enviar proposta</a><p class="nota mt-2" style="text-align:center">Data limite: 15 de abril de 2027</p></div>
+    </div>
+  </section>
+
+  <section id="inscricao">
+    <div class="section-inner">
+      <h2>Taxas de inscrição</h2>
+      <div class="table-responsive">
+        <table class="fees">
+          <thead>
+            <tr><th>Categoria</th><th class="eb">Early bird<small>(até 30 de setembro de 2027)</small></th><th>Após 30 de setembro de 2027</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Participantes com comunicação</td><td class="eb">50 €</td><td>75 €</td></tr>
+            <tr><td>Participantes com comunicação — estudantes e desempregados</td><td class="eb">25 €</td><td>40 €</td></tr>
+            <tr><td>Ouvintes com certificado</td><td class="eb">20 €</td><td>30 €</td></tr>
+            <tr><td>Ouvintes sem certificado</td><td class="eb"><span class="free">Gratuito</span></td><td><span class="free">Gratuito</span></td></tr>
+            <tr><td>Membros e colaboradores do CEComp e do CEHUM</td><td class="eb"><span class="free">Gratuito</span></td><td><span class="free">Gratuito</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-center my-4"><a class="btn-hero primary" href="https://forms.office.com/Pages/ResponsePage.aspx?id=gExd0B7a10yDpg0glLIEGKnoEjiXKM5Mo10o14vOohxUMUI4NUREV1NPUTZaRzQ2TjhJSzJDU045VS4u" target="_blank" rel="noopener"><i class="bi bi-pencil-square"></i> Formulário de inscrição</a></div>
+      <div class="aviso"><p><i class="bi bi-credit-card"></i> Os dados para pagamento serão divulgados brevemente.</p></div>
+    </div>
+  </section>
+
+  <section id="organizacao">
+    <div class="section-inner">
+      <h2>Organização</h2>
+
+      <h3 style="font-family:Oswald,sans-serif;font-size:1.2rem;color:var(--ink)">Comissão Organizadora</h3>
+      <ul class="pessoas co">
+        <li><b>Xaquín Núñez Sabarís</b><span>CEHUM, Universidade do Minho</span></li>
+        <li><b>Ângela Fernandes</b><span>CEComp, Faculdade de Letras, Universidade de Lisboa</span></li>
+        <li><b>Santiago Pérez Isasi</b><span>CEComp, Faculdade de Letras, Universidade de Lisboa</span></li>
+      </ul>
+
+      <h3 class="mt-4" style="font-family:Oswald,sans-serif;font-size:1.2rem;color:var(--ink)">Comissão Científica</h3>
+      <ul class="pessoas">
+        <li><b>César Domínguez Prieto</b><span>Universidade de Santiago de Compostela</span></li>
+        <li><b>Cristina Almeida Ribeiro</b><span>Universidade de Lisboa</span></li>
+        <li><b>Daniel Mesa Gancedo</b><span>Universidad de Zaragoza</span></li>
+        <li><b>Flavio García</b><span>Universidade Federal do Rio de Janeiro</span></li>
+        <li><b>Francisca Noguerol</b><span>Universidad de Salamanca</span></li>
+        <li><b>Isabel Araújo Branco</b><span>Universidade Nova de Lisboa</span></li>
+        <li><b>Kerstin Oloff</b><span>Durham University</span></li>
+        <li><b>Magdalena López</b><span>University of Notre Dame & ISCTE</span></li>
+        <li><b>Marcelo González Zúñiga</b><span>Pontificia Universidad Católica de Chile</span></li>
+        <li><b>Maria de Lurdes Correia Fernandes</b><span>Universidade do Porto</span></li>
+        <li><b>Maria Teresa Vera Rojas</b><span>Universitat de les Illes Balears</span></li>
+        <li><b>Rogelio Ponce de León Romera</b><span>Universidade do Porto</span></li>
+      </ul>
+
+      <div class="entidades">
+        <div class="info-box"><i class="bi bi-bank"></i><h3>Entidades organizadoras</h3><p>Centro de Estudos Comparatistas da Universidade de Lisboa (Faculdade de Letras)</p><p>Centro de Estudos Humanísticos da Universidade do Minho (Escola de Letras, Artes e Ciências Humanas)</p></div>
+        <div class="info-box"><i class="bi bi-hand-thumbs-up"></i><h3>Entidade colaboradora</h3><p>Consejería de Educación da Embaixada de Espanha em Portugal</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+
+    <div class="logos-grid">
+      <div class="logo-slot"><img class="logo-parceiro" src="../assets/logos/ulisboa_flul.jpg" alt="Universidade de Lisboa — Faculdade de Letras"></div>
+      <div class="logo-slot"><img class="logo-parceiro" src="../assets/logos/cecomp.png" alt="CEComp — Centro de Estudos Comparatistas"></div>
+      <div class="logo-slot"><img src="../assets/logos/elach.png" alt="ELACH"></div>
+      <div class="logo-slot"><img src="../assets/logos/cehum.png" alt="CEHUM"></div>
+      <div class="logo-slot"><img src="../assets/logos/fct.png" alt="FCT"></div>
+      <div class="logo-slot"><img class="logo-parceiro" src="../assets/logos/consejeria_educacion.png" alt="Consejería de Educación da Embaixada de Espanha em Portugal"></div>
+    </div>
+
+    <div class="row text-center justify-content-center">
+      <div class="col-md-5 mb-3">
+        <h6 class="text-uppercase fw-bold">Estudos Hispânicos 2027</h6>
+        <p class="mb-1">II Colóquio Internacional sobre Estudos Hispânicos em Portugal: Contar a América Hispânica</p>
+        <p class="mb-0">Faculdade de Letras · Universidade de Lisboa</p>
+        <p class="mb-0">28 e 29 de outubro de 2027</p>
+      </div>
+
+      <div class="col-md-4 footer-links">
+        <h6 class="text-uppercase fw-bold">Navegação</h6>
+        <a href="#apresentacao">Apresentação</a>
+        <a href="#linhas">Linhas Temáticas</a>
+        <a href="#conferencias">Conferências</a>
+        <a href="#informacoes">Informações</a>
+        <a href="#inscricao">Inscrição</a>
+        <a href="#organizacao">Organização</a>
+        <a href="index_es.html" lang="es">Español</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
