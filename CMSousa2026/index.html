@@ -283,6 +283,9 @@
       .prog-lista li { grid-template-columns: 1fr; gap: 0.1rem; }
     }
 
+    .pdf-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+    .pdf-btns .btn-cehum-pdf { margin: 0; }
+
     /* ===== COMISSÕES / LOCAIS ===== */
     .comissao-lista { list-style: none; padding-left: 0; }
     .comissao-lista li {
@@ -540,10 +543,15 @@
         </ul>
       </div>
 
-      <!-- PDF DO PROGRAMA -->
-      <a class="btn-cehum-pdf" data-bs-toggle="collapse" href="#pdfPrograma" role="button" aria-expanded="false" aria-controls="pdfPrograma" style="text-decoration:none;">
-        <i class="bi bi-file-earmark-pdf"></i> Ver programa em PDF
-      </a>
+      <!-- PDF DO PROGRAMA E LIVRO DE RESUMOS -->
+      <div class="pdf-btns">
+        <a class="btn-cehum-pdf" data-bs-toggle="collapse" href="#pdfPrograma" role="button" aria-expanded="false" aria-controls="pdfPrograma" style="text-decoration:none;">
+          <i class="bi bi-file-earmark-pdf"></i> Ver programa em PDF
+        </a>
+        <a class="btn-cehum-pdf" href="livro_resumos_CMS.pdf" target="_blank" rel="noopener" style="text-decoration:none;">
+          <i class="bi bi-book"></i> Livro de resumos (PDF)
+        </a>
+      </div>
       <div class="collapse pdf-collapse" id="pdfPrograma">
         <div class="pdf-wrapper">
           <iframe class="pdf-viewer" src="programa_coloquio_CMS.pdf" title="Programa do Colóquio de Homenagem a Carlos Mendes de Sousa (PDF)"></iframe>
